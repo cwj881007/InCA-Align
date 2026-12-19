@@ -1,0 +1,16 @@
+context_sizes: [0, 4, 8, 16, 32, 64, 128]
+memory_controls: [other_site, text, image, permuted]
+fit_variants: [paired, unaligned, ct, report, early]
+gradient_examples: 320
+rolling:
+  blocks: 6
+  days: 14
+  auroc_floor: 0.85
+  ppv_floor: 0.40
+  acknowledgement_minutes: 30
+  delay_hours: 6
+  mcid_minutes: 15
+decision:
+  start: 0.05
+  step: 0.025
+  stop: 0.625

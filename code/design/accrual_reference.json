@@ -1,0 +1,69 @@
+{
+  "source": "Manuscript §2.1, §4.1–2 and Tables 1, 4 and 5a. Published count references only.",
+  "paper_sha256": "faec29e6aec6750f18ef4373322faafe5e616ef4b4f70d8a36fe705196a7a022",
+  "screening": {
+    "screened": 7239,
+    "acquisition": 121,
+    "report": 93,
+    "excluded": 214
+  },
+  "cohorts": {
+    "retrospective": {
+      "patients": 5246,
+      "eligible": 7025,
+      "events": 1534
+    },
+    "sites_ab": {
+      "patients": 4060,
+      "eligible": 5446
+    },
+    "derivation": {
+      "patients": 3248,
+      "eligible": 4345,
+      "events": 977
+    },
+    "internal": {
+      "patients": 812,
+      "eligible": 1101,
+      "events": 241
+    },
+    "site_c": {
+      "patients": 1186,
+      "eligible": 1579
+    },
+    "bank": {
+      "eligible": 64
+    },
+    "external": {
+      "patients": 1145,
+      "eligible": 1515,
+      "events": 300
+    },
+    "silent": {
+      "patients": 1022,
+      "eligible": 1374,
+      "scored": 1360,
+      "events": 289,
+      "abstained": 14
+    },
+    "assisted": {
+      "patients": 1028,
+      "eligible": 1372,
+      "scored": 1352,
+      "events": 316,
+      "abstained": 20
+    },
+    "assisted_a": {
+      "scored": 583,
+      "events": 136
+    },
+    "assisted_b": {
+      "scored": 449,
+      "events": 112
+    },
+    "assisted_c": {
+      "scored": 320,
+      "events": 68
+    }
+  }
+}

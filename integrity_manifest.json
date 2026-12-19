@@ -1,0 +1,967 @@
+{
+  "algorithm": "SHA-256",
+  "scope": "All distributed files except this index",
+  "files": {
+    "NOTICE": {
+      "bytes": 1887,
+      "sha256": "1a3907f4fd79a9d7dcdd1f5bf62df9aeafac3262d07d03dd3af5a1bd7ac32f3a"
+    },
+    "README.md": {
+      "bytes": 9277,
+      "sha256": "8c50481a13292d4e56a5edddf3bf998cd5f31f86a27531bc1bbed1af90465e36"
+    },
+    "claim_to_code.json": {
+      "bytes": 26043,
+      "sha256": "9f4572026b60e0cf5d9256e3843401fe139e17f32fe2f23e36b93ed9533138b5"
+    },
+    "code/.dockerignore": {
+      "bytes": 121,
+      "sha256": "68790132b6b93d8fac39be1dd3c13ccf3fdd193a4705f685988b3e048bbdefed"
+    },
+    "code/.gitignore": {
+      "bytes": 90,
+      "sha256": "671bbfcac855c0e877b859d4da0b87203dcb9ebff87ffb4bc24990d0501a45b3"
+    },
+    "code/.pre-commit-config.yaml": {
+      "bytes": 205,
+      "sha256": "aa04a305baab0866e867eda72471bcd9c57c9b1c30f406d6b4a12d19d88e21d7"
+    },
+    "code/Dockerfile": {
+      "bytes": 237,
+      "sha256": "ed927452929f658e2b15ee52548a8a53c58207f109b52ced96a65c5f0946c62f"
+    },
+    "code/checks/manuscript.py": {
+      "bytes": 11728,
+      "sha256": "65b4dbd38b0db112b140455df3d63cc702db83553463d5583eb079e646fefa76",
+      "nonblank": 257,
+      "substantive": 234
+    },
+    "code/checks/operating_points.py": {
+      "bytes": 8661,
+      "sha256": "a794f4b7fea7b4556d9fbd0ac7e679663e5e48bfc527a17d3b8c8e887bdb1d9a",
+      "nonblank": 196,
+      "substantive": 183
+    },
+    "code/checks/paired_review.py": {
+      "bytes": 9581,
+      "sha256": "0b9181ca92e5c053a3b020f2d304b85620184329a5b7679db29dbe53bf2a9b4c",
+      "nonblank": 188,
+      "substantive": 184
+    },
+    "code/checks/read_published.py": {
+      "bytes": 4514,
+      "sha256": "f24e479f1f1747626d95a97ebd396c39f5f7d149cfc69cef29dbde240a9e0394",
+      "nonblank": 95,
+      "substantive": 86
+    },
+    "code/checks/verify_release.py": {
+      "bytes": 12382,
+      "sha256": "9c0a6fbdab20a28cea359493700f77b4071ebd56eb09b2e4681bdf369b8b5765",
+      "nonblank": 281,
+      "substantive": 275
+    },
+    "code/design/accrual_reference.json": {
+      "bytes": 1354,
+      "sha256": "bc56346caf2eeeb132db59f7ed1e23a2ad7b7832786dcda527afce44582ccb91"
+    },
+    "code/design/contrasts.yaml": {
+      "bytes": 359,
+      "sha256": "162b2b26701f7536c1fc33b52cb6d3fd396359382748096ecab899598ed505bd"
+    },
+    "code/design/paired.yaml": {
+      "bytes": 804,
+      "sha256": "80af76254f991397ae880d86e30aaa339a2cad77ae917ae215d46f1c0b1c20dc"
+    },
+    "code/environment.yml": {
+      "bytes": 114,
+      "sha256": "2edf086f08f396c0ee540a89fbce71ca7c284766a0c817d3e9973d24c324848e"
+    },
+    "code/pyproject.toml": {
+      "bytes": 548,
+      "sha256": "9926b008692ae896c0cca320d3f7f95c1b8f8d326de630dfd3cd439b2fac8094"
+    },
+    "code/requirements.txt": {
+      "bytes": 150,
+      "sha256": "fbcb7b8e05b27be92a70c6bb84491dce772c845520313094b9d322b36afb4592"
+    },
+    "code/source_control/__init__.py": {
+      "bytes": 79,
+      "sha256": "d739e7cf3008e935903b479907a105b95985147659ac61883a4a851855e9f77d",
+      "nonblank": 2,
+      "substantive": 2
+    },
+    "code/source_control/__main__.py": {
+      "bytes": 5434,
+      "sha256": "bfeef74b3b0445626f56b3c8ac6f35b0846a9d17d1bfce5c3d13c6b973c059f4",
+      "nonblank": 131,
+      "substantive": 128
+    },
+    "code/source_control/accrual.py": {
+      "bytes": 13627,
+      "sha256": "2a9f216bab0e939f5f6cbe1710f9065082e47a0c576d270b71690dfca7c439a7",
+      "nonblank": 314,
+      "substantive": 304
+    },
+    "code/source_control/accrual_check.py": {
+      "bytes": 6403,
+      "sha256": "5d3415685a0c6a51b9e4a1fc8c59cac7fc5595f37deb76961f7d30ed3e81198b",
+      "nonblank": 166,
+      "substantive": 147
+    },
+    "code/source_control/alignment.py": {
+      "bytes": 3212,
+      "sha256": "9ca6a6861ce5eb17d2d70fdab5e33af77093c282c4d3bffcbff8ae285dd87fcf",
+      "nonblank": 74,
+      "substantive": 74
+    },
+    "code/source_control/audit.py": {
+      "bytes": 7708,
+      "sha256": "d7c6aae4ff1df14518772a45ecbf371e4c6c73f58c3d1a2b615f5f874a5abb70",
+      "nonblank": 170,
+      "substantive": 159
+    },
+    "code/source_control/charts.py": {
+      "bytes": 9726,
+      "sha256": "ca619150599a06c909555c2cd25d44efbd3ed8f8f4a7771ca73563eb57fa121b",
+      "nonblank": 229,
+      "substantive": 216
+    },
+    "code/source_control/comparisons.py": {
+      "bytes": 9694,
+      "sha256": "e458461639ef32554cb61498053f38b9868b2b11217a649ec6f6bb3ee2a06812",
+      "nonblank": 218,
+      "substantive": 213
+    },
+    "code/source_control/confidentiality.py": {
+      "bytes": 7241,
+      "sha256": "7f1fb9928d71dd3e16f1f1814a8ce079824b71e22027047898df779589516aac",
+      "nonblank": 217,
+      "substantive": 209
+    },
+    "code/source_control/derived.py": {
+      "bytes": 6410,
+      "sha256": "fa0572b48d6a5c61911da13aca09bd82c76cd8a83fa4d6941d944e498d056434",
+      "nonblank": 143,
+      "substantive": 141
+    },
+    "code/source_control/inputs.py": {
+      "bytes": 6083,
+      "sha256": "5618b27b40ab9abe5ba1f1dcffe068516be2eebd37a8150d24e403f9972aa0cf",
+      "nonblank": 159,
+      "substantive": 154
+    },
+    "code/source_control/inventory.py": {
+      "bytes": 7455,
+      "sha256": "777bc56814a1ae257133e4ffb0aa035d7050751f7f24bd94b0f1424d3cae0cdb",
+      "nonblank": 180,
+      "substantive": 172
+    },
+    "code/source_control/learning.py": {
+      "bytes": 13684,
+      "sha256": "c60b29ade2514c598e83cb0c4064c8e99c4d0d8fda861b08769ed27e7e53555c",
+      "nonblank": 333,
+      "substantive": 316
+    },
+    "code/source_control/memory.py": {
+      "bytes": 6858,
+      "sha256": "d9089b49c6c630349327432e2c88a22704be1cdf0a4ca70e619b0c4ce12c9624",
+      "nonblank": 159,
+      "substantive": 153
+    },
+    "code/source_control/protocol.py": {
+      "bytes": 6886,
+      "sha256": "bb28857a2418207200b7a3564bc3eeb01e6080dde0a18c48218d82a968102001",
+      "nonblank": 177,
+      "substantive": 171
+    },
+    "code/source_control/reconcile.py": {
+      "bytes": 8430,
+      "sha256": "719bd38064ba12f8fd142b503125c1b4fba141987210bbfaab597f400701ab91",
+      "nonblank": 174,
+      "substantive": 172
+    },
+    "code/source_control/records.py": {
+      "bytes": 3658,
+      "sha256": "57c27a278a7a30df65e5eaeadb8d6a195829c06a888fc3897f720ce2337c07e4",
+      "nonblank": 79,
+      "substantive": 77
+    },
+    "code/source_control/reports.py": {
+      "bytes": 4990,
+      "sha256": "d5bfc57de55ef88e136320ca8befcade8d13522e4b9557d34666b2f6a01bbfdc",
+      "nonblank": 101,
+      "substantive": 96
+    },
+    "code/source_control/statistics.py": {
+      "bytes": 9915,
+      "sha256": "07dbf5f3ad40f5918e75925af75f7d03f0461077b87d5a726428e81497fc5752",
+      "nonblank": 237,
+      "substantive": 228
+    },
+    "code/source_control/strata.py": {
+      "bytes": 5155,
+      "sha256": "0c54095789b4f8b1547dc3c61dc766b464c90902b21c9d12f916221d76b5bb9d",
+      "nonblank": 113,
+      "substantive": 105
+    },
+    "code/source_control/windows.py": {
+      "bytes": 8510,
+      "sha256": "5663d1ab35cc74b8d47224e8e8dee343f489d83631ed286da7d79e032e06debc",
+      "nonblank": 180,
+      "substantive": 172
+    },
+    "code/source_control/workflow.py": {
+      "bytes": 10149,
+      "sha256": "74067a97f19f043b9d75a4a014cd63858f5a1298877d85247ed12ad6c21a4b36",
+      "nonblank": 233,
+      "substantive": 217
+    },
+    "dataset_urls.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "verification_report.json": {
+      "bytes": 7915,
+      "sha256": "781b5d9b8ff7581cc081751dbedf9b7c3e06fae68726c8b9048b312811049af5"
+    }
+  },
+  "python": {
+    "substantive": 4588,
+    "by_area": {
+      "checks": 962,
+      "source_control": 3626
+    },
+    "definition": "Unique physical lines with Python names, numeric literals or strings",
+    "nonblank": 4806,
+    "unique_eight_line_sequences": 4622,
+    "unreferenced_modules": []
+  },
+  "resolved_claims": {
+    "accrual": [
+      {
+        "reference": "code/source_control/accrual.py:period",
+        "line": 40
+      },
+      {
+        "reference": "code/source_control/accrual.py:exclusion",
+        "line": 67
+      },
+      {
+        "reference": "code/source_control/accrual.py:assemble",
+        "line": 313
+      },
+      {
+        "reference": "code/source_control/charts.py:diagram",
+        "line": 60
+      },
+      {
+        "reference": "code/source_control/accrual.py:check_codes",
+        "line": 153
+      },
+      {
+        "reference": "code/checks/manuscript.py:Methods.population",
+        "line": 50
+      }
+    ],
+    "cohort_reference": [
+      {
+        "reference": "code/source_control/accrual_check.py:reference",
+        "line": 12
+      },
+      {
+        "reference": "code/source_control/accrual_check.py:published_relations",
+        "line": 18
+      },
+      {
+        "reference": "code/source_control/accrual_check.py:observed",
+        "line": 94
+      },
+      {
+        "reference": "code/source_control/accrual_check.py:match_study",
+        "line": 135
+      },
+      {
+        "reference": "code/source_control/accrual_check.py:check_input",
+        "line": 175
+      },
+      {
+        "reference": "code/checks/read_published.py:compare",
+        "line": 86
+      },
+      {
+        "reference": "code/checks/read_published.py:extract",
+        "line": 41
+      }
+    ],
+    "patients": [
+      {
+        "reference": "code/source_control/accrual.py:divide",
+        "line": 243
+      },
+      {
+        "reference": "code/source_control/accrual.py:validate_partition",
+        "line": 289
+      },
+      {
+        "reference": "code/source_control/inventory.py:split_accounting",
+        "line": 176
+      },
+      {
+        "reference": "code/source_control/accrual_check.py:observed",
+        "line": 94
+      },
+      {
+        "reference": "code/source_control/derived.py:extract_table",
+        "line": 111
+      },
+      {
+        "reference": "code/checks/manuscript.py:Methods.population",
+        "line": 50
+      },
+      {
+        "reference": "code/checks/paired_review.py:training_rows",
+        "line": 23
+      }
+    ],
+    "endpoint": [
+      {
+        "reference": "code/source_control/accrual.py:procedure_minutes",
+        "line": 51
+      },
+      {
+        "reference": "code/source_control/accrual.py:Exam.label",
+        "line": 133
+      },
+      {
+        "reference": "code/source_control/derived.py:derived_exam",
+        "line": 54
+      },
+      {
+        "reference": "code/source_control/derived.py:elapsed_fields",
+        "line": 23
+      },
+      {
+        "reference": "code/checks/manuscript.py:Methods.population",
+        "line": 50
+      }
+    ],
+    "missing": [
+      {
+        "reference": "code/source_control/accrual.py:decode",
+        "line": 162
+      },
+      {
+        "reference": "code/source_control/accrual.py:Cohort.select",
+        "line": 212
+      },
+      {
+        "reference": "code/source_control/audit.py:process",
+        "line": 140
+      },
+      {
+        "reference": "code/source_control/derived.py:derived_exam",
+        "line": 54
+      },
+      {
+        "reference": "code/checks/manuscript.py:Methods.population",
+        "line": 50
+      }
+    ],
+    "geometry": [
+      {
+        "reference": "code/source_control/inputs.py:prepare_ct",
+        "line": 17
+      },
+      {
+        "reference": "code/source_control/inventory.py:VolumeInventory.include",
+        "line": 54
+      },
+      {
+        "reference": "code/source_control/inputs.py:collate",
+        "line": 171
+      },
+      {
+        "reference": "code/checks/manuscript.py:Methods.population",
+        "line": 50
+      },
+      {
+        "reference": "code/checks/paired_review.py:inspect_batch",
+        "line": 43
+      }
+    ],
+    "language": [
+      {
+        "reference": "code/source_control/inputs.py:sentences",
+        "line": 46
+      },
+      {
+        "reference": "code/source_control/inputs.py:WordPieces.tokenize",
+        "line": 95
+      },
+      {
+        "reference": "code/source_control/reports.py:AbstractBert.import_weights",
+        "line": 54
+      },
+      {
+        "reference": "code/source_control/reports.py:ReportEncoder.forward",
+        "line": 102
+      },
+      {
+        "reference": "code/source_control/reports.py:GroupAttention.forward",
+        "line": 15
+      },
+      {
+        "reference": "code/checks/manuscript.py:Methods.encoders",
+        "line": 89
+      },
+      {
+        "reference": "code/checks/paired_review.py:inspect_batch",
+        "line": 43
+      }
+    ],
+    "pretraining": [
+      {
+        "reference": "code/source_control/windows.py:MaskedVolume.draw",
+        "line": 188
+      },
+      {
+        "reference": "code/source_control/windows.py:MaskedVolume.error",
+        "line": 194
+      },
+      {
+        "reference": "code/source_control/learning.py:initialize",
+        "line": 197
+      },
+      {
+        "reference": "code/checks/manuscript.py:Methods.encoders",
+        "line": 89
+      }
+    ],
+    "vision": [
+      {
+        "reference": "code/source_control/windows.py:Neighborhood.forward",
+        "line": 73
+      },
+      {
+        "reference": "code/source_control/windows.py:boundary_mask",
+        "line": 37
+      },
+      {
+        "reference": "code/source_control/windows.py:SwinUnit",
+        "line": 95
+      },
+      {
+        "reference": "code/source_control/windows.py:Merge",
+        "line": 115
+      },
+      {
+        "reference": "code/source_control/windows.py:PortalSwin",
+        "line": 132
+      },
+      {
+        "reference": "code/source_control/alignment.py:Aligner.forward",
+        "line": 47
+      },
+      {
+        "reference": "code/checks/manuscript.py:Methods.encoders",
+        "line": 89
+      }
+    ],
+    "alignment": [
+      {
+        "reference": "code/source_control/alignment.py:symmetric_loss",
+        "line": 60
+      },
+      {
+        "reference": "code/source_control/alignment.py:Encoding.joint",
+        "line": 21
+      },
+      {
+        "reference": "code/source_control/alignment.py:Aligner.forward",
+        "line": 47
+      },
+      {
+        "reference": "code/checks/manuscript.py:Methods.encoders",
+        "line": 89
+      },
+      {
+        "reference": "code/checks/paired_review.py:verify_objective",
+        "line": 69
+      }
+    ],
+    "classification": [
+      {
+        "reference": "code/source_control/alignment.py:objective",
+        "line": 70
+      },
+      {
+        "reference": "code/source_control/alignment.py:Aligner.forward",
+        "line": 47
+      },
+      {
+        "reference": "code/checks/manuscript.py:Methods.encoders",
+        "line": 89
+      },
+      {
+        "reference": "code/checks/paired_review.py:verify_objective",
+        "line": 69
+      }
+    ],
+    "optimization": [
+      {
+        "reference": "code/source_control/learning.py:Trainer.__init__",
+        "line": 234
+      },
+      {
+        "reference": "code/source_control/learning.py:Trainer.fit",
+        "line": 348
+      },
+      {
+        "reference": "code/source_control/learning.py:Trainer.update",
+        "line": 309
+      },
+      {
+        "reference": "code/source_control/learning.py:PairedBatches",
+        "line": 100
+      },
+      {
+        "reference": "code/source_control/learning.py:training_specification",
+        "line": 174
+      },
+      {
+        "reference": "code/checks/manuscript.py:Methods.encoders",
+        "line": 89
+      },
+      {
+        "reference": "code/checks/paired_review.py:verify_update",
+        "line": 98
+      },
+      {
+        "reference": "code/checks/paired_review.py:exercise",
+        "line": 151
+      }
+    ],
+    "calibration_link": [
+      {
+        "reference": "code/source_control/comparisons.py:mapped",
+        "line": 105
+      },
+      {
+        "reference": "code/source_control/statistics.py:LogisticLink.fit",
+        "line": 187
+      },
+      {
+        "reference": "code/source_control/memory.py:raw_scores",
+        "line": 159
+      },
+      {
+        "reference": "code/checks/manuscript.py:Methods.encoders",
+        "line": 89
+      }
+    ],
+    "prototypes": [
+      {
+        "reference": "code/source_control/memory.py:attend",
+        "line": 29
+      },
+      {
+        "reference": "code/source_control/memory.py:Library.contrast",
+        "line": 134
+      },
+      {
+        "reference": "code/checks/manuscript.py:Methods.adaptation",
+        "line": 128
+      }
+    ],
+    "support": [
+      {
+        "reference": "code/source_control/memory.py:Context.select",
+        "line": 93
+      },
+      {
+        "reference": "code/source_control/memory.py:Context.chronology",
+        "line": 67
+      },
+      {
+        "reference": "code/source_control/memory.py:Context.static_pool",
+        "line": 81
+      },
+      {
+        "reference": "code/checks/manuscript.py:Methods.adaptation",
+        "line": 128
+      }
+    ],
+    "comparators": [
+      {
+        "reference": "code/source_control/comparisons.py:analyze_models",
+        "line": 207
+      },
+      {
+        "reference": "code/source_control/comparisons.py:from_heads",
+        "line": 174
+      },
+      {
+        "reference": "code/source_control/comparisons.py:clinical_controls",
+        "line": 128
+      },
+      {
+        "reference": "code/source_control/charts.py:roc_panels",
+        "line": 99
+      },
+      {
+        "reference": "code/checks/manuscript.py:Methods.adaptation",
+        "line": 128
+      }
+    ],
+    "site_gradient": [
+      {
+        "reference": "code/source_control/learning.py:Trainer.rows",
+        "line": 339
+      },
+      {
+        "reference": "code/source_control/comparisons.py:fit_site_scores",
+        "line": 181
+      },
+      {
+        "reference": "code/checks/manuscript.py:Methods.adaptation",
+        "line": 128
+      }
+    ],
+    "sweep": [
+      {
+        "reference": "code/source_control/memory.py:Library.global_score",
+        "line": 147
+      },
+      {
+        "reference": "code/source_control/comparisons.py:assess_context",
+        "line": 191
+      },
+      {
+        "reference": "code/source_control/audit.py:adaptations",
+        "line": 119
+      },
+      {
+        "reference": "code/source_control/charts.py:adaptation",
+        "line": 140
+      },
+      {
+        "reference": "code/source_control/comparisons.py:join_scores",
+        "line": 62
+      },
+      {
+        "reference": "code/checks/manuscript.py:Methods.adaptation",
+        "line": 128
+      }
+    ],
+    "components": [
+      {
+        "reference": "code/source_control/memory.py:Library.from_encoding",
+        "line": 119
+      },
+      {
+        "reference": "code/source_control/memory.py:Library.contrast",
+        "line": 134
+      },
+      {
+        "reference": "code/source_control/alignment.py:objective",
+        "line": 70
+      },
+      {
+        "reference": "code/source_control/comparisons.py:analyze_models",
+        "line": 207
+      },
+      {
+        "reference": "code/source_control/comparisons.py:join_scores",
+        "line": 62
+      },
+      {
+        "reference": "code/checks/manuscript.py:Methods.adaptation",
+        "line": 128
+      }
+    ],
+    "baseline": [
+      {
+        "reference": "code/source_control/strata.py:baseline",
+        "line": 29
+      },
+      {
+        "reference": "code/source_control/strata.py:characteristics",
+        "line": 61
+      },
+      {
+        "reference": "code/checks/manuscript.py:Methods.population",
+        "line": 50
+      }
+    ],
+    "ranking": [
+      {
+        "reference": "code/source_control/statistics.py:discrimination",
+        "line": 254
+      },
+      {
+        "reference": "code/source_control/statistics.py:sample_strata",
+        "line": 113
+      },
+      {
+        "reference": "code/source_control/statistics.py:batch_auc",
+        "line": 125
+      },
+      {
+        "reference": "code/source_control/statistics.py:resampled_auc",
+        "line": 135
+      },
+      {
+        "reference": "code/checks/manuscript.py:Methods.analysis",
+        "line": 174
+      }
+    ],
+    "differences": [
+      {
+        "reference": "code/source_control/statistics.py:difference",
+        "line": 147
+      },
+      {
+        "reference": "code/source_control/audit.py:model_differences",
+        "line": 42
+      },
+      {
+        "reference": "code/source_control/audit.py:prespecified_success",
+        "line": 71
+      },
+      {
+        "reference": "code/source_control/audit.py:transport",
+        "line": 60
+      },
+      {
+        "reference": "code/checks/manuscript.py:Methods.analysis",
+        "line": 174
+      }
+    ],
+    "threshold": [
+      {
+        "reference": "code/source_control/statistics.py:operating_threshold",
+        "line": 81
+      },
+      {
+        "reference": "code/source_control/statistics.py:wilson",
+        "line": 64
+      },
+      {
+        "reference": "code/source_control/statistics.py:confusion",
+        "line": 89
+      },
+      {
+        "reference": "code/source_control/comparisons.py:Scores.lock",
+        "line": 28
+      },
+      {
+        "reference": "code/checks/manuscript.py:Methods.analysis",
+        "line": 174
+      },
+      {
+        "reference": "code/checks/operating_points.py:check_wilson",
+        "line": 102
+      },
+      {
+        "reference": "code/checks/operating_points.py:verify_period",
+        "line": 117
+      }
+    ],
+    "calibration": [
+      {
+        "reference": "code/source_control/statistics.py:calibration",
+        "line": 204
+      },
+      {
+        "reference": "code/source_control/charts.py:equity_plot",
+        "line": 162
+      },
+      {
+        "reference": "code/source_control/reconcile.py:check_quintiles",
+        "line": 62
+      },
+      {
+        "reference": "code/checks/manuscript.py:Methods.analysis",
+        "line": 174
+      }
+    ],
+    "decision": [
+      {
+        "reference": "code/source_control/statistics.py:benefit",
+        "line": 240
+      },
+      {
+        "reference": "code/source_control/audit.py:decision_comparison",
+        "line": 93
+      },
+      {
+        "reference": "code/source_control/charts.py:decision_curves",
+        "line": 187
+      },
+      {
+        "reference": "code/checks/manuscript.py:Methods.analysis",
+        "line": 174
+      }
+    ],
+    "time": [
+      {
+        "reference": "code/source_control/workflow.py:timing",
+        "line": 43
+      },
+      {
+        "reference": "code/source_control/workflow.py:contrast_periods",
+        "line": 72
+      },
+      {
+        "reference": "code/source_control/statistics.py:median_difference",
+        "line": 160
+      },
+      {
+        "reference": "code/source_control/charts.py:prospective_plot",
+        "line": 216
+      },
+      {
+        "reference": "code/source_control/derived.py:elapsed_fields",
+        "line": 23
+      },
+      {
+        "reference": "code/checks/manuscript.py:Methods.analysis",
+        "line": 174
+      }
+    ],
+    "safety": [
+      {
+        "reference": "code/source_control/workflow.py:safety",
+        "line": 94
+      },
+      {
+        "reference": "code/source_control/workflow.py:acknowledged",
+        "line": 136
+      },
+      {
+        "reference": "code/source_control/workflow.py:costs",
+        "line": 156
+      },
+      {
+        "reference": "code/source_control/workflow.py:incident_counts",
+        "line": 251
+      },
+      {
+        "reference": "code/checks/manuscript.py:Methods.prospective",
+        "line": 211
+      },
+      {
+        "reference": "code/checks/operating_points.py:period_cells",
+        "line": 78
+      }
+    ],
+    "monitoring": [
+      {
+        "reference": "code/source_control/workflow.py:monitoring",
+        "line": 216
+      },
+      {
+        "reference": "code/source_control/workflow.py:ack_flags",
+        "line": 126
+      },
+      {
+        "reference": "code/source_control/charts.py:prospective_plot",
+        "line": 216
+      },
+      {
+        "reference": "code/checks/manuscript.py:Methods.prospective",
+        "line": 211
+      }
+    ],
+    "arms": [
+      {
+        "reference": "code/source_control/workflow.py:team_arms",
+        "line": 198
+      },
+      {
+        "reference": "code/source_control/workflow.py:sensitivity_gain",
+        "line": 182
+      },
+      {
+        "reference": "code/checks/manuscript.py:Methods.prospective",
+        "line": 211
+      }
+    ],
+    "equity": [
+      {
+        "reference": "code/source_control/strata.py:prespecified",
+        "line": 68
+      },
+      {
+        "reference": "code/source_control/strata.py:by_stratum",
+        "line": 89
+      },
+      {
+        "reference": "code/source_control/audit.py:equity",
+        "line": 160
+      },
+      {
+        "reference": "code/source_control/charts.py:equity_plot",
+        "line": 162
+      },
+      {
+        "reference": "code/checks/manuscript.py:Methods.analysis",
+        "line": 174
+      },
+      {
+        "reference": "code/checks/operating_points.py:check_strata",
+        "line": 168
+      }
+    ],
+    "derived": [
+      {
+        "reference": "code/source_control/derived.py:read_derived",
+        "line": 148
+      },
+      {
+        "reference": "code/source_control/comparisons.py:join_scores",
+        "line": 62
+      },
+      {
+        "reference": "code/source_control/audit.py:summarize",
+        "line": 174
+      },
+      {
+        "reference": "code/source_control/charts.py:render",
+        "line": 248
+      },
+      {
+        "reference": "code/source_control/reconcile.py:reconcile",
+        "line": 195
+      },
+      {
+        "reference": "code/source_control/records.py:table_rows",
+        "line": 71
+      },
+      {
+        "reference": "code/source_control/records.py:mapping",
+        "line": 18
+      },
+      {
+        "reference": "code/source_control/derived.py:extract_table",
+        "line": 111
+      },
+      {
+        "reference": "code/source_control/derived.py:elapsed_fields",
+        "line": 23
+      },
+      {
+        "reference": "code/source_control/confidentiality.py:study_fields",
+        "line": 173
+      },
+      {
+        "reference": "code/source_control/confidentiality.py:aggregate_only",
+        "line": 216
+      },
+      {
+        "reference": "code/checks/manuscript.py:Methods.analysis",
+        "line": 174
+      }
+    ]
+  }
+}

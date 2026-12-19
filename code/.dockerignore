@@ -1,0 +1,9 @@
+*
+!requirements.txt
+!source_control/
+!source_control/*.py
+!design/
+!design/*.json
+!design/*.yaml
+**/__pycache__
+**/*.pyc

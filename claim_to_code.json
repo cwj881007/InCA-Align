@@ -1,0 +1,499 @@
+{
+  "title": "Prioritizing source-control imaging in persistent septic shock using in-context-adapted contrastive image–text alignment",
+  "paper_sha256": "faec29e6aec6750f18ef4373322faafe5e616ef4b4f70d8a36fe705196a7a022",
+  "context": {
+    "domain": "Intensive care, CT and report alignment for a procedure within 24 h",
+    "framework": "Training stack unspecified. PyTorch chosen. Analysis versions reported as Python 3.12, NumPy 2.5, SciPy 1.18, pandas 2.2, scikit-learn 1.6, matplotlib 3.9.",
+    "datasets": "Private three-centre retrospective 2019–2023 and prospective 2025 cohorts. No release version, public URL or licence stated. Derived records and scripts on request. Raw volume availability unknown.",
+    "training": "§4.4 p18 and §4.5 p19. Architecture widths, MVM objective and schedule, intensity treatment, report variant, validation fraction, stopping rule, precision, warmup, scheduler, clipping, accumulation, device count, exact splits and seeds not reported.",
+    "signals": "No algorithm boxes or trained model release identified. De-identification before processing. Descriptive strata without adjustment. Missing text abstains. No intervention or causal interpretation.",
+    "checks": "Manuscript references locate the method and compare published settings. Separate entries describe aggregate calculations and the review of linked examination batches. Execution status is recorded in verification_report.json."
+  },
+  "claims": [
+    {
+      "id": "accrual",
+      "location": "§§2.1,4.1 pp3,17, Table 1, Fig. 1a",
+      "claim": "Adult ICU, adjudicated Sepsis-3 shock, ≥6 hours of continuous vasopressors, nontrauma contrast abdominopelvic CT. Retrospective 2019–23, silent April–June and assisted July–September 2025.",
+      "code": [
+        "code/source_control/accrual.py:period",
+        "code/source_control/accrual.py:exclusion",
+        "code/source_control/accrual.py:assemble",
+        "code/source_control/charts.py:diagram",
+        "code/source_control/accrual.py:check_codes"
+      ],
+      "checks": [
+        "code/checks/manuscript.py:Methods.population"
+      ],
+      "engineering": "Sepsis-3 status, phase, ICU and de-identification flags are upstream attestations."
+    },
+    {
+      "id": "cohort_reference",
+      "location": "§2.1 p3, §§4.1–2 p17, Tables 1, 4 and 5a pp8,12,13",
+      "claim": "Of 7,239 screened examinations, 7,025 from 5,246 patients remained. Site C reserved 64 of 1,579 examinations. In the two prospective periods 1,360 of 1,374 and 1,352 of 1,372 eligible examinations were scored.",
+      "code": [
+        "code/source_control/accrual_check.py:reference",
+        "code/source_control/accrual_check.py:published_relations",
+        "code/source_control/accrual_check.py:observed",
+        "code/source_control/accrual_check.py:match_study",
+        "code/source_control/accrual_check.py:check_input"
+      ],
+      "checks": [
+        "code/checks/read_published.py:compare",
+        "code/checks/read_published.py:extract"
+      ],
+      "engineering": "The reference in code/design/accrual_reference.json is limited to published aggregate counts. Compare scored events and count eligible patients separately. Screening is checked when exclusion data are supplied. Differences of totals do not identify event labels or bank membership. A strict count match cannot prove cohort identity."
+    },
+    {
+      "id": "patients",
+      "location": "§4.1 p17, Table 1",
+      "claim": "Separate A/B 80:20 by patient and reserve 64 C examinations before external analysis.",
+      "code": [
+        "code/source_control/accrual.py:divide",
+        "code/source_control/accrual.py:validate_partition",
+        "code/source_control/inventory.py:split_accounting",
+        "code/source_control/accrual_check.py:observed",
+        "code/source_control/derived.py:extract_table"
+      ],
+      "checks": [
+        "code/checks/manuscript.py:Methods.population",
+        "code/checks/paired_review.py:training_rows"
+      ],
+      "engineering": "Require original outer assignments by default. Split only unspecified inner validation patients with a seeded shuffle. Explicit exploratory resplitting uses shuffled A/B patients and earliest C scans. Count C patients across the union of bank and external examinations."
+    },
+    {
+      "id": "endpoint",
+      "location": "§4.2 p17",
+      "claim": "Procedure initiated after CT and by 24 h. Percutaneous or endoscopic drainage, source-controlling exploration or re-laparotomy. Two reviews with third adjudication if discordant.",
+      "code": [
+        "code/source_control/accrual.py:procedure_minutes",
+        "code/source_control/accrual.py:Exam.label",
+        "code/source_control/derived.py:derived_exam",
+        "code/source_control/derived.py:elapsed_fields"
+      ],
+      "checks": [
+        "code/checks/manuscript.py:Methods.population"
+      ],
+      "engineering": "The derived table requires an adjudicated event flag. A known procedure time must agree with the flag and 24 h interval. A missing onset leaves the adjudication intact. Upstream ascertainment and blinding cannot be verified."
+    },
+    {
+      "id": "missing",
+      "location": "§§2.1,4.2 pp3,17",
+      "claim": "Use linked text available at score time. Retrospective exclusions and prospective abstentions contribute to separate denominators.",
+      "code": [
+        "code/source_control/accrual.py:decode",
+        "code/source_control/accrual.py:Cohort.select",
+        "code/source_control/audit.py:process",
+        "code/source_control/derived.py:derived_exam"
+      ],
+      "checks": [
+        "code/checks/manuscript.py:Methods.population"
+      ],
+      "engineering": "Reject future text supplied as current. Omit late report content from source rows."
+    },
+    {
+      "id": "geometry",
+      "location": "§4.2 p17",
+      "claim": "Portal-venous CT, 1.5 × 1.5 × 3 mm in xyz order, 16-slice blocks.",
+      "code": [
+        "code/source_control/inputs.py:prepare_ct",
+        "code/source_control/inventory.py:VolumeInventory.include",
+        "code/source_control/inputs.py:collate"
+      ],
+      "checks": [
+        "code/checks/manuscript.py:Methods.population",
+        "code/checks/paired_review.py:inspect_batch"
+      ],
+      "engineering": "Preoriented zyx HU arrays. Trilinear, range clipping, in-plane centre crop or pad, zero-pad final block."
+    },
+    {
+      "id": "language",
+      "location": "§§4.2,4.4 pp17–18, Fig. 1b",
+      "claim": "Split free text into sentences and truncate at 512 tokens. PubMedBERT with word-to-sentence and sentence-to-report attention.",
+      "code": [
+        "code/source_control/inputs.py:sentences",
+        "code/source_control/inputs.py:WordPieces.tokenize",
+        "code/source_control/reports.py:AbstractBert.import_weights",
+        "code/source_control/reports.py:ReportEncoder.forward",
+        "code/source_control/reports.py:GroupAttention.forward"
+      ],
+      "checks": [
+        "code/checks/manuscript.py:Methods.encoders",
+        "code/checks/paired_review.py:inspect_batch"
+      ],
+      "engineering": "Abstract-only model and basic uncased WordPiece chosen. Budget includes CLS and SEP. Boundary tokens excluded from pooling."
+    },
+    {
+      "id": "pretraining",
+      "location": "§4.4 p18",
+      "claim": "Masked volume pretraining on derivation-site scans before fine-tuning.",
+      "code": [
+        "code/source_control/windows.py:MaskedVolume.draw",
+        "code/source_control/windows.py:MaskedVolume.error",
+        "code/source_control/learning.py:initialize"
+      ],
+      "checks": [
+        "code/checks/manuscript.py:Methods.encoders"
+      ],
+      "engineering": "Fit partition only. Random fixed-count spatial mask, linear voxel reconstruction and masked L1. Schedule and decoder unspecified."
+    },
+    {
+      "id": "vision",
+      "location": "§4.4 p18, refs 36–37",
+      "claim": "Hierarchical 3D Swin-style encoder with attention over blocks.",
+      "code": [
+        "code/source_control/windows.py:Neighborhood.forward",
+        "code/source_control/windows.py:boundary_mask",
+        "code/source_control/windows.py:SwinUnit",
+        "code/source_control/windows.py:Merge",
+        "code/source_control/windows.py:PortalSwin",
+        "code/source_control/alignment.py:Aligner.forward"
+      ],
+      "checks": [
+        "code/checks/manuscript.py:Methods.encoders"
+      ],
+      "engineering": "Depth, width, patch and window dimensions, relative bias and block scoring network are engineering choices."
+    },
+    {
+      "id": "alignment",
+      "location": "§§4.3–4.4 Eq. (1) p18",
+      "claim": "Separate 256-D projections. Mean bidirectional paired negative log softmax at cosine temperature 0.07 over 64 pairs. Normalizer 128.",
+      "code": [
+        "code/source_control/alignment.py:symmetric_loss",
+        "code/source_control/alignment.py:Encoding.joint",
+        "code/source_control/alignment.py:Aligner.forward"
+      ],
+      "checks": [
+        "code/checks/manuscript.py:Methods.encoders",
+        "code/checks/paired_review.py:verify_objective"
+      ],
+      "engineering": "Global batch partitioned without replacement. Incomplete training tail dropped. The independent objective uses double-precision log-sum-exp in both directions."
+    },
+    {
+      "id": "classification",
+      "location": "§4.4 p18",
+      "claim": "Binary cross-entropy on a concatenated image–text head. Add half the classification loss to the alignment loss.",
+      "code": [
+        "code/source_control/alignment.py:objective",
+        "code/source_control/alignment.py:Aligner.forward"
+      ],
+      "checks": [
+        "code/checks/manuscript.py:Methods.encoders",
+        "code/checks/paired_review.py:verify_objective"
+      ],
+      "engineering": "Single linear logit. Stable BCE with logits."
+    },
+    {
+      "id": "optimization",
+      "location": "§4.4 p18",
+      "claim": "AdamW at 0.0001 with 0.01 decay, 64 pairs, 30 epochs with early stopping on derivation validation.",
+      "code": [
+        "code/source_control/learning.py:Trainer.__init__",
+        "code/source_control/learning.py:Trainer.fit",
+        "code/source_control/learning.py:Trainer.update",
+        "code/source_control/learning.py:PairedBatches",
+        "code/source_control/learning.py:training_specification"
+      ],
+      "checks": [
+        "code/checks/manuscript.py:Methods.encoders",
+        "code/checks/paired_review.py:verify_update",
+        "code/checks/paired_review.py:exercise"
+      ],
+      "engineering": "10% inner patient holdout, patience 5 on validation loss, no warmup, fixed learning rate, accumulation 1, no clipping or EMA, float32, one CPU process and seed 43 by default."
+    },
+    {
+      "id": "calibration_link",
+      "location": "§4.4 p18",
+      "claim": "Fit a logistic map from raw score to probability using derivation data.",
+      "code": [
+        "code/source_control/comparisons.py:mapped",
+        "code/source_control/statistics.py:LogisticLink.fit",
+        "code/source_control/memory.py:raw_scores"
+      ],
+      "checks": [
+        "code/checks/manuscript.py:Methods.encoders"
+      ],
+      "engineering": "Exclude query patient from calibration support. Logistic solver with weak L2 penalty C=1e8, no external refit."
+    },
+    {
+      "id": "prototypes",
+      "location": "§4.5 p19, Fig. 1b",
+      "claim": "Normalize concatenations, attend by cosine with temperature 0.1, normalize weighted within-class centroids and subtract negative cosine from positive cosine without gradient updates.",
+      "code": [
+        "code/source_control/memory.py:attend",
+        "code/source_control/memory.py:Library.contrast"
+      ],
+      "checks": [
+        "code/checks/manuscript.py:Methods.adaptation"
+      ],
+      "engineering": "Class-conditional softmax implements renormalization of global attention. Undefined classes block the affected setting."
+    },
+    {
+      "id": "support",
+      "location": "§4.5 p19",
+      "claim": "32 adjudicated examples per site. Same-site derivation for internal, reserved C for external and most recently adjudicated for prospective. Exclude query.",
+      "code": [
+        "code/source_control/memory.py:Context.select",
+        "code/source_control/memory.py:Context.chronology",
+        "code/source_control/memory.py:Context.static_pool"
+      ],
+      "checks": [
+        "code/checks/manuscript.py:Methods.adaptation"
+      ],
+      "engineering": "Latest release first, key for ties. Warm start from derivation and reserved banks. Prospective time cutoff is strict."
+    },
+    {
+      "id": "comparators",
+      "location": "§4.6 p19, Table 2, Fig. 2",
+      "claim": "CT only, report only, early concatenation, late logistic fusion, no context, clinical risk with SOFA, lactate, norepinephrine and ICU days, and qSOFA.",
+      "code": [
+        "code/source_control/comparisons.py:analyze_models",
+        "code/source_control/comparisons.py:from_heads",
+        "code/source_control/comparisons.py:clinical_controls",
+        "code/source_control/charts.py:roc_panels"
+      ],
+      "checks": [
+        "code/checks/manuscript.py:Methods.adaptation"
+      ],
+      "engineering": "Logits feed late fusion. Clinical and qSOFA references use derivation logistic fits. Modality classifiers share architecture and training schedule."
+    },
+    {
+      "id": "site_gradient",
+      "location": "§4.6 p19, Table 2",
+      "claim": "Gradient adaptation on 320 labelled target-site examples.",
+      "code": [
+        "code/source_control/learning.py:Trainer.rows",
+        "code/source_control/comparisons.py:fit_site_scores"
+      ],
+      "checks": [
+        "code/checks/manuscript.py:Methods.adaptation"
+      ],
+      "engineering": "Separate target partition required for each evaluated site. Full model BCE fine-tuning at 1e-5 for three epochs. No such independent cohort supplied."
+    },
+    {
+      "id": "sweep",
+      "location": "§2.3 pp4–5, §4.6 p19, Table 3a, Fig. 3a",
+      "claim": "Compare k=0,4,8,16,32,64,128 on external and silent examinations.",
+      "code": [
+        "code/source_control/memory.py:Library.global_score",
+        "code/source_control/comparisons.py:assess_context",
+        "code/source_control/audit.py:adaptations",
+        "code/source_control/charts.py:adaptation",
+        "code/source_control/comparisons.py:join_scores"
+      ],
+      "checks": [
+        "code/checks/manuscript.py:Methods.adaptation"
+      ],
+      "engineering": "Table 2 and Table 3 report different k=0 values. Use the paired head for Table 2 and global derivation prototypes for Table 3 as explicit alternatives. No reuse of evaluation rows to extend C. Evaluate recorded contrasts without internal scores by discrimination only. Require matched examinations within each evaluated setting."
+    },
+    {
+      "id": "components",
+      "location": "§4.6 p19, Table 3b, Fig. 3b",
+      "claim": "Other-site context, no alignment loss, text memory only, image memory only, permuted labels.",
+      "code": [
+        "code/source_control/memory.py:Library.from_encoding",
+        "code/source_control/memory.py:Library.contrast",
+        "code/source_control/alignment.py:objective",
+        "code/source_control/comparisons.py:analyze_models",
+        "code/source_control/comparisons.py:join_scores"
+      ],
+      "checks": [
+        "code/checks/manuscript.py:Methods.adaptation"
+      ],
+      "engineering": "Project both query and memory to retained modality. Fixed seeded permutation of labels only. Refit links within derivation by condition. Evaluate recorded contrasts without internal scores by discrimination only. Require matched examinations within each evaluated setting."
+    },
+    {
+      "id": "baseline",
+      "location": "Table 1 p8, §2.1",
+      "claim": "Cohort and prevalence counts, age, sex, severity, treatment, comorbidity, timing and report length.",
+      "code": [
+        "code/source_control/strata.py:baseline",
+        "code/source_control/strata.py:characteristics"
+      ],
+      "checks": [
+        "code/checks/manuscript.py:Methods.population"
+      ],
+      "engineering": "Report both eligible and scored prevalence. Characteristics use eligible rows. Report words use available text or supplied count. Sample standard deviations. Use the available denominator for each recorded characteristic."
+    },
+    {
+      "id": "ranking",
+      "location": "§4.8 pp20–21, Table 2, S2 reference, Fig. 2",
+      "claim": "AUROC with 1500 outcome-stratified percentile draws, 95% limits, average precision.",
+      "code": [
+        "code/source_control/statistics.py:discrimination",
+        "code/source_control/statistics.py:sample_strata",
+        "code/source_control/statistics.py:batch_auc",
+        "code/source_control/statistics.py:resampled_auc"
+      ],
+      "checks": [
+        "code/checks/manuscript.py:Methods.analysis"
+      ],
+      "engineering": "Tie credit 0.5. Undefined AUROC omitted in one-class strata."
+    },
+    {
+      "id": "differences",
+      "location": "§2.2 pp3–4, §4.8 pp20–21",
+      "claim": "Pair comparator AUROC differences within exams. Resample independent cohorts separately. Success requires external and silent AUROC at least 0.85 and positive difference versus strongest comparator.",
+      "code": [
+        "code/source_control/statistics.py:difference",
+        "code/source_control/audit.py:model_differences",
+        "code/source_control/audit.py:prespecified_success",
+        "code/source_control/audit.py:transport"
+      ],
+      "checks": [
+        "code/checks/manuscript.py:Methods.analysis"
+      ],
+      "engineering": "Select highest measured comparator separately by setting. Require the entire panel before a joint success statement. Also report whether the lower bound exceeds zero."
+    },
+    {
+      "id": "threshold",
+      "location": "§4.8 p20, Tables 2,4,5",
+      "claim": "Lock 90% internal sensitivity and transport unchanged. Sensitivity, specificity, PPV, NPV with Wilson intervals and alerts per 100 scored exams.",
+      "code": [
+        "code/source_control/statistics.py:operating_threshold",
+        "code/source_control/statistics.py:wilson",
+        "code/source_control/statistics.py:confusion",
+        "code/source_control/comparisons.py:Scores.lock"
+      ],
+      "checks": [
+        "code/checks/manuscript.py:Methods.analysis",
+        "code/checks/operating_points.py:check_wilson",
+        "code/checks/operating_points.py:verify_period"
+      ],
+      "engineering": "Highest observed positive cutoff attaining at least target sensitivity with inclusive ties. Lock separately per comparator."
+    },
+    {
+      "id": "calibration",
+      "location": "§4.8 p20, Fig. 5b",
+      "claim": "Logistic recalibration slope, intercept, calibration-in-the-large, Brier score and probability quintiles.",
+      "code": [
+        "code/source_control/statistics.py:calibration",
+        "code/source_control/charts.py:equity_plot",
+        "code/source_control/reconcile.py:check_quintiles"
+      ],
+      "checks": [
+        "code/checks/manuscript.py:Methods.analysis"
+      ],
+      "engineering": "Report observed minus mean probability and an offset-only intercept separately. Clip probabilities to 1e-7 from endpoints only for logits. Stable equal-count bins."
+    },
+    {
+      "id": "decision",
+      "location": "§4.8 p20, Fig. 4c, S6 reference",
+      "claim": "Net benefit at operating threshold and 24 thresholds 0.05 through 0.625 by 0.025 versus all, none and late fusion.",
+      "code": [
+        "code/source_control/statistics.py:benefit",
+        "code/source_control/audit.py:decision_comparison",
+        "code/source_control/charts.py:decision_curves"
+      ],
+      "checks": [
+        "code/checks/manuscript.py:Methods.analysis"
+      ],
+      "engineering": "Flag at or above cutoff. Unit probability threshold has undefined net benefit."
+    },
+    {
+      "id": "time",
+      "location": "§§2.4,4.7–8 pp5,20–21, Table 4, Fig. 4a",
+      "claim": "Median and IQR timing, 2000 bootstrap resamples for independent median changes and a 15-minute decision margin.",
+      "code": [
+        "code/source_control/workflow.py:timing",
+        "code/source_control/workflow.py:contrast_periods",
+        "code/source_control/statistics.py:median_difference",
+        "code/source_control/charts.py:prospective_plot",
+        "code/source_control/derived.py:elapsed_fields"
+      ],
+      "checks": [
+        "code/checks/manuscript.py:Methods.analysis"
+      ],
+      "engineering": "Assisted minus silent. Use observed durations and suppress the procedure comparison if any scored event lacks timing. Use CT acquisition as the procedure and decision time origin. No causal attribution."
+    },
+    {
+      "id": "safety",
+      "location": "§§2.4,4.7 pp5,20, Table 4",
+      "claim": "Audit missed events, procedures after six hours, adjudication, acknowledgement, management changes, costs and link incidents.",
+      "code": [
+        "code/source_control/workflow.py:safety",
+        "code/source_control/workflow.py:acknowledged",
+        "code/source_control/workflow.py:costs",
+        "code/source_control/workflow.py:incident_counts"
+      ],
+      "checks": [
+        "code/checks/manuscript.py:Methods.prospective",
+        "code/checks/operating_points.py:period_cells"
+      ],
+      "engineering": "Only supplied observations contribute. No live feed, orders or clinical integration."
+    },
+    {
+      "id": "monitoring",
+      "location": "§4.7 p20, Fig. 4b,d, S5 reference",
+      "claim": "Six two-week blocks. AUROC below 0.85 or PPV below 0.40. Time and proportion acknowledged within 30 minutes.",
+      "code": [
+        "code/source_control/workflow.py:monitoring",
+        "code/source_control/workflow.py:ack_flags",
+        "code/source_control/charts.py:prospective_plot"
+      ],
+      "checks": [
+        "code/checks/manuscript.py:Methods.prospective"
+      ],
+      "engineering": "Start July 1. Separate count for eight remaining days. Single-block rule from Methods, no service control."
+    },
+    {
+      "id": "arms",
+      "location": "§2.6 p6, S4 reference",
+      "claim": "Compare standard flags, model flags, clinician flags OR acknowledged model flags. Report discordant events and sensitivity gains.",
+      "code": [
+        "code/source_control/workflow.py:team_arms",
+        "code/source_control/workflow.py:sensitivity_gain"
+      ],
+      "checks": [
+        "code/checks/manuscript.py:Methods.prospective"
+      ],
+      "engineering": "Paired event-level multinomial bootstrap with AUROC draw count. Missing acknowledgement observation differs from never acknowledged."
+    },
+    {
+      "id": "equity",
+      "location": "§§2.5,4.8 pp5–6,21, Table 5, Fig. 5a",
+      "claim": "Site, sex, age 65, SOFA 9, lactate 4, AKI, immunosuppression, surgery, night acquisition and deprivation strata. Descriptive only.",
+      "code": [
+        "code/source_control/strata.py:prespecified",
+        "code/source_control/strata.py:by_stratum",
+        "code/source_control/audit.py:equity",
+        "code/source_control/charts.py:equity_plot"
+      ],
+      "checks": [
+        "code/checks/manuscript.py:Methods.analysis",
+        "code/checks/operating_points.py:check_strata"
+      ],
+      "engineering": "Night uses site-local 20:00 inclusive to 06:00 exclusive. No multiplicity adjustment. Missing measurements block the affected strata."
+    },
+    {
+      "id": "derived",
+      "location": "§4.9 p21, Figs. 1–5",
+      "claim": "Aggregate examination-level tables and figures using matched scored rows and outcome records.",
+      "code": [
+        "code/source_control/derived.py:read_derived",
+        "code/source_control/comparisons.py:join_scores",
+        "code/source_control/audit.py:summarize",
+        "code/source_control/charts.py:render",
+        "code/source_control/reconcile.py:reconcile",
+        "code/source_control/records.py:table_rows",
+        "code/source_control/records.py:mapping",
+        "code/source_control/derived.py:extract_table",
+        "code/source_control/derived.py:elapsed_fields",
+        "code/source_control/confidentiality.py:study_fields",
+        "code/source_control/confidentiality.py:aggregate_only"
+      ],
+      "checks": [
+        "code/checks/manuscript.py:Methods.analysis"
+      ],
+      "engineering": "Local column names and file formats. UTF-8 CSV and TSV support explicit header selection. JSONL uses nested objects. Score time is the assumed acknowledgement origin unless an observed interval is given. Inventory accepts tables without probabilities. No study records, vignettes or performance targets embedded."
+    }
+  ],
+  "boundaries": [
+    "Figure 1a displays 1,218 events, equal to the A/B subtotal. Section 2.1 reports 1,534 overall. Reference counts stay separate from measured analysis outputs.",
+    "Table 2 includes a site-tuned alternative whose reported point estimates exceed late fusion in some settings. Selection uses measured values rather than fixing the comparator by name.",
+    "Table 3a and §2.3 disagree on one lower interval limit. Table 4 and §2.2 assign a net benefit value to different settings. These are recalculated from inputs.",
+    "§4.7 uses a block-level monitoring rule whereas the discussion also mentions consecutive breaches. Methods determine the offline audit.",
+    "§2.7 contains case illustrations. No case narratives or identifiers are bundled. The prospective intervention and its effects cannot be recreated from aggregate statistics.",
+    "Referenced supplementary tables and the official companion implementation were unavailable. Mapping records methodological coverage only.",
+    "The data statement on page 21 describes access on request. The article provides no participant-level dictionary or source assignments. The data interfaces implement the reported fields using local conventions."
+  ]
+}

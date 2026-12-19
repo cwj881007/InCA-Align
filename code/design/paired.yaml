@@ -1,0 +1,42 @@
+reported:
+  spacing_xyz: [1.5, 1.5, 3.0]
+  slices: 16
+  token_limit: 512
+  joint: 256
+  batch: 64
+  epochs: 30
+  lr: 0.0001
+  decay: 0.01
+  temperature: 0.07
+  classification_weight: 0.5
+  attention_temperature: 0.1
+  context: 32
+  reserve: 64
+  derivation_fraction: 0.8
+  target_sensitivity: 0.9
+  auc_draws: 1500
+  median_draws: 2000
+engineering:
+  hu_range: [-175, 275]
+  field: [192, 192]
+  patch: [2, 4, 4]
+  window: [2, 6, 6]
+  channels: 48
+  layers: [2, 2, 6, 2]
+  heads: [3, 6, 12, 24]
+  mlp_ratio: 4
+  mask_fraction: 0.6
+  pretrain_epochs: 10
+  validation_fraction: 0.1
+  allow_resplit: false
+  patience: 5
+  seed: 43
+  precision: float32
+  workers: 0
+  device: cpu
+  bert: resources/biomedbert
+  source: records/exams.jsonl
+  output: runs
+  microblocks: 8
+  adapt_epochs: 3
+  adapt_lr: 0.00001

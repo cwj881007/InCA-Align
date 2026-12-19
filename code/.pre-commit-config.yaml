@@ -1,0 +1,8 @@
+repos:
+  - repo: local
+    hooks:
+      - id: study-checks
+        name: Check cohort totals
+        language: system
+        entry: python -m source_control published-counts
+        pass_filenames: false

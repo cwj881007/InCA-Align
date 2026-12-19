@@ -1,0 +1,321 @@
+{
+  "status": "PARTIALLY_VERIFIED",
+  "paper_sha256": "faec29e6aec6750f18ef4373322faafe5e616ef4b4f70d8a36fe705196a7a022",
+  "scope": "Published counts, methods, configuration, aggregate rates, code quality and file integrity. No patient-level study data were available.",
+  "checks": [
+    {
+      "check": "Published cohort extraction",
+      "references": [
+        "code/checks/read_published.py:compare"
+      ],
+      "matched_fields": 37,
+      "matched_groups": 13,
+      "source_pages": [
+        3,
+        8,
+        12,
+        13,
+        17
+      ],
+      "status": "PASS"
+    },
+    {
+      "check": "Methods and configuration",
+      "references": [
+        "code/checks/manuscript.py:Methods.inspect"
+      ],
+      "status": "PASS",
+      "fields": 30,
+      "mismatches": [],
+      "command": "python -m checks.manuscript <manuscript>"
+    },
+    {
+      "check": "Cohort arithmetic",
+      "references": [
+        "code/source_control/accrual_check.py:published_relations"
+      ],
+      "status": "PASS",
+      "relations": {
+        "exclusions": {
+          "reported": 214,
+          "from_components": 214,
+          "status": "PASS"
+        },
+        "screening": {
+          "reported": 7239,
+          "from_components": 7239,
+          "status": "PASS"
+        },
+        "sites_ab.eligible": {
+          "reported": 5446,
+          "from_components": 5446,
+          "status": "PASS"
+        },
+        "retrospective.eligible": {
+          "reported": 7025,
+          "from_components": 7025,
+          "status": "PASS"
+        },
+        "sites_ab.patients": {
+          "reported": 4060,
+          "from_components": 4060,
+          "status": "PASS"
+        },
+        "retrospective.patients": {
+          "reported": 5246,
+          "from_components": 5246,
+          "status": "PASS"
+        },
+        "site_c.eligible": {
+          "reported": 1579,
+          "from_components": 1579,
+          "status": "PASS"
+        },
+        "silent.eligible": {
+          "reported": 1374,
+          "from_components": 1374,
+          "status": "PASS"
+        },
+        "assisted.eligible": {
+          "reported": 1372,
+          "from_components": 1372,
+          "status": "PASS"
+        },
+        "assisted.events": {
+          "reported": 316,
+          "from_components": 316,
+          "status": "PASS"
+        },
+        "assisted.scored": {
+          "reported": 1352,
+          "from_components": 1352,
+          "status": "PASS"
+        }
+      },
+      "command": "python -m source_control published-counts"
+    },
+    {
+      "check": "Published prospective rates and assisted subgroup counts",
+      "references": [
+        "code/checks/operating_points.py:verify_operating"
+      ],
+      "status": "FAIL",
+      "discrepancies": [
+        "Table 4 reports 73.8% specificity in the assisted period. The reported counts imply 764 of 1,036, or 73.7452%, which rounds directly to 73.7%.",
+        "In Table 5 the overall row and the acute kidney injury present row have no integer confusion matrix matching all three printed rates within half a tenth of a percentage point. Intermediate rounding could account for this discrepancy."
+      ],
+      "command": "python -m checks.operating_points <manuscript>",
+      "observations": {
+        "silent": {
+          "status": "PASS",
+          "displayed_values": 11,
+          "intervals_checked": 6,
+          "discrepancies": []
+        },
+        "assisted": {
+          "status": "FAIL",
+          "displayed_values": 11,
+          "intervals_checked": 6,
+          "discrepancies": [
+            "specificity.rate"
+          ]
+        },
+        "assisted_strata": {
+          "status": "FAIL",
+          "rows": 19,
+          "partitions": 7,
+          "ambiguous_or_incompatible": [
+            "All",
+            "Acute kidney injury present"
+          ],
+          "discrepancies": []
+        }
+      }
+    },
+    {
+      "check": "Wilson limits for rates computed from Table 4 counts",
+      "status": "PASS",
+      "references": [
+        "code/checks/operating_points.py:check_wilson"
+      ],
+      "intervals": 12,
+      "scope": "Compared the analytic implementation to the independent score interval in SciPy."
+    },
+    {
+      "check": "Aggregate export and training settings",
+      "status": "PASS",
+      "references": [
+        "code/source_control/protocol.py:save_json",
+        "code/source_control/learning.py:training_specification"
+      ],
+      "scope": "Round-trip equality on published totals and the default design with storage locations removed."
+    },
+    {
+      "check": "Paired data import, objective, gradients, optimizer update and recovery",
+      "references": [
+        "code/checks/paired_review.py:review"
+      ],
+      "command": "python -m checks.paired_review",
+      "status": "BLOCKED",
+      "reason": "Linked training data and fitted masked weights required"
+    },
+    {
+      "check": "Study cohort and author implementation comparison",
+      "status": "BLOCKED",
+      "reason": "The examination table, original assignments and companion scripts are available on request and were unavailable locally."
+    },
+    {
+      "check": "Clinical performance and full training schedule",
+      "status": "BLOCKED",
+      "reason": "Original CT series, linked text, adjudications, study weights and prospective records were unavailable."
+    },
+    {
+      "check": "Distributed execution and container build",
+      "status": "NOT_RUN",
+      "reason": "No distributed hardware run or container build in this review."
+    },
+    {
+      "check": "Formatting and static analysis",
+      "status": "PASS",
+      "commands": [
+        "ruff check .",
+        "mypy --strict source_control checks",
+        "black --check -W 2 .",
+        "isort --check-only ."
+      ]
+    }
+  ],
+  "method_pages": {
+    "accrual": [
+      17
+    ],
+    "patients": [
+      17
+    ],
+    "endpoint": [
+      17
+    ],
+    "missing": [
+      17
+    ],
+    "geometry": [
+      17
+    ],
+    "baseline": [
+      17
+    ],
+    "language": [
+      18
+    ],
+    "pretraining": [
+      18
+    ],
+    "vision": [
+      18
+    ],
+    "alignment": [
+      18
+    ],
+    "classification": [
+      18
+    ],
+    "optimization": [
+      18
+    ],
+    "calibration_link": [
+      18
+    ],
+    "prototypes": [
+      19
+    ],
+    "support": [
+      19
+    ],
+    "site_gradient": [
+      19
+    ],
+    "comparators": [
+      19
+    ],
+    "components": [
+      19
+    ],
+    "sweep": [
+      11
+    ],
+    "ranking": [
+      20
+    ],
+    "threshold": [
+      20
+    ],
+    "calibration": [
+      20
+    ],
+    "decision": [
+      20
+    ],
+    "differences": [
+      20,
+      21
+    ],
+    "time": [
+      20
+    ],
+    "equity": [
+      13,
+      21
+    ],
+    "derived": [
+      21
+    ],
+    "safety": [
+      20
+    ],
+    "arms": [
+      6
+    ],
+    "monitoring": [
+      20
+    ],
+    "cohort_reference": [
+      3,
+      8,
+      12,
+      13,
+      17
+    ]
+  },
+  "setting_pages": {
+    "reported.derivation_fraction": 17,
+    "reported.reserve": 17,
+    "reported.spacing_xyz": 17,
+    "reported.slices": 17,
+    "reported.token_limit": 17,
+    "reported.joint": 18,
+    "reported.batch": 18,
+    "reported.temperature": 18,
+    "reported.classification_weight": 18,
+    "reported.decay": 18,
+    "reported.epochs": 18,
+    "reported.lr": 18,
+    "reported.context": 19,
+    "reported.attention_temperature": 19,
+    "gradient_examples": 19,
+    "context_sizes": 11,
+    "memory_controls": 11,
+    "reported.target_sensitivity": 20,
+    "reported.auc_draws": 20,
+    "reported.median_draws": 20,
+    "decision.start": 20,
+    "decision.stop": 20,
+    "decision.step": 20,
+    "rolling.acknowledgement_minutes": 20,
+    "rolling.auroc_floor": 20,
+    "rolling.ppv_floor": 20,
+    "rolling.mcid_minutes": 20,
+    "rolling.delay_hours": 12,
+    "rolling.blocks": 20,
+    "rolling.days": 20
+  }
+}

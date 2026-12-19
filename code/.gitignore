@@ -1,0 +1,9 @@
+records/
+resources/
+runs/
+__pycache__/
+*.pyc
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
